@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科幻作品集 · SCI-FI WEB WORKS | Jace (YNS34)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #181512;
+      --bg-card: #221d18;
+      --ink: #f4efe6;
+      --ink-soft: rgba(244, 239, 230, 0.72);
+      --gold: #c5a876;
+      --line: rgba(197, 168, 118, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 10%, #26211c 0%, var(--bg) 52%, #110e0c 100%);
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      line-height: 1.7;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 52px 28px 96px; }
+    .nav {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      border-bottom: 1px solid var(--line); padding-bottom: 20px;
+      font-family: "Inter", sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .nav a { color: var(--gold); text-decoration: none; border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; }
+    .nav a:hover { background: rgba(197, 168, 118, 0.14); }
+    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      margin: 0 0 14px; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+      color: var(--gold); font-size: 16px; letter-spacing: 0.16em;
+    }
+    h1 { margin: 0; font-size: clamp(32px, 5vw, 56px); font-weight: 400; letter-spacing: 0.22em; }
+    .hero p { max-width: 720px; color: var(--ink-soft); font-size: 15px; margin: 22px 0 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 28px; }
+    .filters button {
+      background: transparent; border: 1px solid var(--line); color: var(--ink-soft); padding: 7px 16px;
+      border-radius: 999px; font-family: "Inter", sans-serif; font-size: 11px; letter-spacing: 0.14em; cursor: pointer;
+    }
+    .filters button.active, .filters button:hover { color: var(--ink); border-color: var(--gold); background: rgba(197, 168, 118, 0.14); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }
+    .work {
+      background: var(--bg-card); border: 1px solid var(--line); display: flex; flex-direction: column;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+    .work:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .work img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+    .work-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .work-num { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--gold); font-size: 13px; letter-spacing: 0.18em; }
+    .work h2 { margin: 6px 0 8px; font-size: 20px; font-weight: 500; letter-spacing: 0.1em; }
+    .work p { margin: 0; color: var(--ink-soft); font-size: 13.5px; }
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(197, 168, 118, 0.16); }
+    .tags { font-family: "Inter", sans-serif; font-size: 10px; color: var(--ink-soft); letter-spacing: 0.12em; }
+    .meta a { color: var(--gold); text-decoration: none; font-family: "Inter", sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <span>SCI-FI WEB WORKS · 10 EXHIBITS</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://yns34-hub.github.io/">Memory Palace ↗</a>
+        <a href="https://github.com/YNS34-hub/sci-fi-portfolio">Source Repo ↗</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Anthology · Memory, Observation, Time &amp; Choice</p>
+      <h1>科幻作品集 · 十重交互世界</h1>
+      <p>
+        围绕集体记忆、观察者偏差、时间校准与抉择构建的十件原创互动网页实验。每件作品均保留真实本地构建画面与完整独立源码目录。
+      </p>
+    </header>
+
+    <div class="filters" id="filters">
+      <button class="active" data-stack="all">ALL WORKS (10)</button>
+      <button data-stack="Three.js">3D / SPATIAL</button>
+      <button data-stack="Next.js">NARRATIVE / FULLSTACK</button>
+      <button data-stack="GSAP">MOTION / TIMELINE</button>
+    </div>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <script>
+    const works = [
+      { id: "01", title: "余光协议 · AFTERGLOW PROTOCOL", dir: "01-余光协议", img: "docs/previews/01-afterglow-protocol.jpg", tags: ["React", "Next.js", "Vite"], desc: "一部关于集体记忆、责任与安慰的互动科幻档案系统。" },
+      { id: "02", title: "无主星图 · ATLAS OF THE UNCLAIMED", dir: "02-无主星图", img: "docs/previews/02-atlas-of-the-unclaimed.jpg", tags: ["React", "Next.js", "Vite"], desc: "三颗虚构世界与三次撤回介入的决定，追问被发现者保持无主的权利。" },
+      { id: "03", title: "四个异世界 · FOUR WORLDS", dir: "03-四个异世界", img: "docs/previews/03-four-unrelated-worlds.jpg", tags: ["React", "Three.js", "GSAP"], desc: "四种彼此独立的网页世界、视觉语言与交互机制组成的线上展厅。" },
+      { id: "04", title: "BLUE // DIVE", dir: "04-BLUE-DIVE", img: "docs/previews/04-blue-dive.jpg", tags: ["React", "Three.js", "Vite"], desc: "以深度、扰动与停留为动作的蓝色情绪潜航体验。" },
+      { id: "05", title: "NOCTURNE 夜植观测所", dir: "04-NOCTURNE夜植观测所", img: "docs/previews/04-nocturne-observatory.jpg", tags: ["React", "GSAP", "Vite"], desc: "一座在城市熄灯之后倾听植物微弱脉冲的夜间观测所。" },
+      { id: "06", title: "KIPPU 票根档案馆", dir: "05-KIPPU票根档案馆", img: "docs/previews/05-kippu-ticket-archive.jpg", tags: ["React", "Vite"], desc: "让路线、日期与纸张纤维共同生成一张个人纪念票根的互动档案馆。" },
+      { id: "07", title: "潮痕 · THE WATERLINE", dir: "06-潮痕", img: "docs/previews/06-the-waterline.jpg", tags: ["React", "Next.js", "Vite"], desc: "六组镜头与证物构成的互动电影档案，水位线随叙事不断改变。" },
+      { id: "08", title: "CUT // FEVER", dir: "07-CUT-FEVER", img: "docs/previews/07-cut-fever.jpg", tags: ["React", "Vite"], desc: "介于互动电影、动态海报与实验剪辑台之间的失控编辑体验。" },
+      { id: "09", title: "一毫米之外 · ONE MILLIMETRE OFF", dir: "08-一毫米之外", img: "docs/previews/08-one-millimetre-off.jpg", tags: ["React", "GSAP", "Vite"], desc: "把浏览器变成会回应观看者的校准纸，记录控制之外的细微偏差。" },
+      { id: "10", title: "三小时之后 · AFTER THREE HOURS", dir: "09-三小时之后", img: "docs/previews/09-after-three-hours.jpg", tags: ["Canvas", "Vite"], desc: "由 180 根分钟纤维组成、会记住停留与触碰的时间场。" }
+    ];
+    const grid = document.getElementById("grid");
+    const repoBase = "https://github.com/YNS34-hub/sci-fi-portfolio/tree/main/";
+    function render(filter) {
+      grid.innerHTML = "";
+      works
+        .filter((w) => filter === "all" || w.tags.includes(filter))
+        .forEach((w) => {
+          const card = document.createElement("article");
+          card.className = "work";
+          card.innerHTML = `
+            <img src="./${w.img}" alt="${w.title}" loading="lazy" />
+            <div class="work-body">
+              <div>
+                <span class="work-num">EXHIBIT ${w.id}</span>
+                <h2>${w.title}</h2>
+                <p>${w.desc}</p>
+              </div>
+              <div class="meta">
+                <span class="tags">${w.tags.join(" · ")}</span>
+                <a href="${repoBase}${encodeURIComponent(w.dir)}" target="_blank" rel="noopener">Source ↗</a>
+              </div>
+            </div>`;
+          grid.appendChild(card);
+        });
+    }
+    document.querySelectorAll("#filters button").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#filters button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.stack);
+      };
+    });
+    render("all");
+  </script>
+</body>
+</html>
